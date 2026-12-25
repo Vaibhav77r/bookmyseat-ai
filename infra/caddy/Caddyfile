@@ -1,0 +1,39 @@
+# Example HTTPS reverse proxy for BookMySeat AI (Caddy 2)
+# Replace tickets.example.com with your real domain before deployment.
+# Remember to set TRUST_PROXY_HEADERS=true ONLY behind this trusted proxy.
+
+tickets.example.com {
+    encode zstd gzip
+
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8080 {
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Real-IP {remote_host}
+        }
+    }
+
+    handle /ws/live {
+        reverse_proxy 127.0.0.1:8080
+    }
+
+    handle /actuator/health/* {
+        reverse_proxy 127.0.0.1:8080
+    }
+
+    # Block public access to raw Prometheus metrics; scrape internally with METRICS_TOKEN
+    handle /actuator/* {
+        respond "Forbidden" 403
+    }
+
+    handle {
+        reverse_proxy 127.0.0.1:3000
+    }
+}

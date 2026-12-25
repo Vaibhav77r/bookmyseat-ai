@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.065"/></feComponentTransfer>
+    </filter>
+    <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1">
+       <stop offset="0%" stop-color="#1c0f08"/>
+       <stop offset="45%" stop-color="#451a03"/>
+       <stop offset="82%" stop-color="#1f0d05"/>
+       <stop offset="100%" stop-color="#0b0502"/>
+     </linearGradient>
+     <radialGradient id="spot" cx="50%" cy="46%" r="50%">
+       <stop offset="0%" stop-color="#fde68a" stop-opacity="0.58"/>
+       <stop offset="50%" stop-color="#d97706" stop-opacity="0.18"/>
+       <stop offset="100%" stop-color="#1c0f08" stop-opacity="0"/>
+     </radialGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#warm)"/>
+     <rect width="600" height="900" fill="url(#spot)"/>
+     <circle cx="259" cy="152" r="30" fill="#fbbf24" opacity="0.21"/><circle cx="129" cy="111" r="20" fill="#fbbf24" opacity="0.15"/><circle cx="557" cy="452" r="42" fill="#fbbf24" opacity="0.11"/><circle cx="536" cy="131" r="44" fill="#fb923c" opacity="0.14"/><circle cx="314" cy="578" r="40" fill="#fbbf24" opacity="0.11"/><circle cx="228" cy="499" r="43" fill="#fbbf24" opacity="0.20"/><circle cx="50" cy="323" r="39" fill="#fbbf24" opacity="0.17"/><circle cx="368" cy="211" r="20" fill="#fbbf24" opacity="0.15"/><circle cx="83" cy="316" r="16" fill="#fbbf24" opacity="0.07"/><circle cx="429" cy="456" r="14" fill="#fbbf24" opacity="0.11"/><circle cx="156" cy="330" r="23" fill="#fb923c" opacity="0.12"/><circle cx="146" cy="615" r="29" fill="#fbbf24" opacity="0.11"/><circle cx="539" cy="714" r="42" fill="#fbbf24" opacity="0.12"/><circle cx="414" cy="265" r="31" fill="#fbbf24" opacity="0.20"/><circle cx="307" cy="711" r="18" fill="#fb923c" opacity="0.12"/><circle cx="477" cy="657" r="16" fill="#fbbf24" opacity="0.07"/><circle cx="437" cy="343" r="42" fill="#fb923c" opacity="0.20"/><circle cx="561" cy="243" r="31" fill="#fbbf24" opacity="0.21"/><circle cx="583" cy="186" r="20" fill="#fbbf24" opacity="0.17"/><circle cx="21" cy="109" r="23" fill="#fbbf24" opacity="0.19"/><circle cx="403" cy="707" r="10" fill="#fbbf24" opacity="0.14"/><circle cx="173" cy="715" r="35" fill="#fbbf24" opacity="0.10"/><circle cx="445" cy="130" r="20" fill="#fbbf24" opacity="0.06"/><circle cx="19" cy="517" r="40" fill="#fbbf24" opacity="0.07"/><circle cx="460" cy="341" r="18" fill="#fbbf24" opacity="0.09"/><circle cx="239" cy="444" r="29" fill="#fbbf24" opacity="0.19"/><circle cx="585" cy="313" r="37" fill="#fbbf24" opacity="0.08"/><circle cx="303" cy="249" r="35" fill="#fbbf24" opacity="0.11"/><circle cx="74" cy="135" r="27" fill="#fbbf24" opacity="0.18"/><circle cx="560" cy="360" r="27" fill="#fbbf24" opacity="0.08"/><circle cx="286" cy="142" r="22" fill="#fb923c" opacity="0.13"/><circle cx="406" cy="703" r="23" fill="#fbbf24" opacity="0.16"/><circle cx="353" cy="707" r="28" fill="#fbbf24" opacity="0.16"/><circle cx="449" cy="339" r="40" fill="#fbbf24" opacity="0.15"/><circle cx="177" cy="240" r="38" fill="#fbbf24" opacity="0.15"/><circle cx="345" cy="369" r="13" fill="#fbbf24" opacity="0.11"/><circle cx="388" cy="712" r="18" fill="#fbbf24" opacity="0.18"/><circle cx="340" cy="527" r="20" fill="#fbbf24" opacity="0.11"/><circle cx="48" cy="632" r="37" fill="#fb923c" opacity="0.15"/><circle cx="597" cy="697" r="32" fill="#fbbf24" opacity="0.07"/><circle cx="264" cy="171" r="29" fill="#fbbf24" opacity="0.20"/><circle cx="12" cy="229" r="36" fill="#fbbf24" opacity="0.11"/>
+     <!-- Acoustic soundwave arcs -->
+     <circle cx="300" cy="480" r="145" fill="none" stroke="#fde68a" stroke-width="1.5" opacity="0.24"/>
+     <circle cx="300" cy="480" r="198" fill="none" stroke="#fbbf24" stroke-width="1.2" opacity="0.16"/>
+     <circle cx="300" cy="480" r="250" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.11"/>
+     <!-- Acoustic guitar body silhouette -->
+     <g transform="translate(300 495) rotate(-14)">
+       <rect x="-12" y="-290" width="24" height="210" rx="5" fill="#130804" stroke="#f59e0b" stroke-width="1.5" stroke-opacity="0.45"/>
+       <rect x="-20" y="-330" width="40" height="46" rx="6" fill="#130804"/>
+       <path d="M0,-90 C78,-90 88,-20 52,18 C98,55 96,170 0,170 C-96,170 -98,55 -52,18 C-88,-20 -78,-90 0,-90 Z" fill="#100603" stroke="#fbbf24" stroke-width="2" stroke-opacity="0.6"/>
+       <circle cx="0" cy="-6" r="34" fill="#451a03" stroke="#fde68a" stroke-width="2.5" opacity="0.88"/>
+       <rect x="-28" y="72" width="56" height="10" rx="3" fill="#fde68a" opacity="0.65"/>
+       <line x1="-6" y1="-280" x2="-6" y2="72" stroke="#fef3c7" stroke-width="0.9" opacity="0.5"/>
+       <line x1="0" y1="-280" x2="0" y2="72" stroke="#fef3c7" stroke-width="0.9" opacity="0.5"/>
+       <line x1="6" y1="-280" x2="6" y2="72" stroke="#fef3c7" stroke-width="0.9" opacity="0.5"/>
+     </g>
+     <!-- Warm stage candles -->
+     <rect x="0" y="765" width="600" height="135" fill="#090402"/>
+     <circle cx="110" cy="762" r="5" fill="#fef3c7"/><circle cx="170" cy="766" r="4" fill="#fde68a"/>
+     <circle cx="430" cy="764" r="5" fill="#fef3c7"/><circle cx="490" cy="760" r="4" fill="#fde68a"/>
+  <rect width="600" height="900" filter="url(#grain)" opacity="0.65" pointer-events="none"/>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.065"/></feComponentTransfer>
+    </filter>
+    <linearGradient id="stage" x1="0" y1="0" x2="0" y2="1">
+       <stop offset="0%" stop-color="#1d070c"/>
+       <stop offset="48%" stop-color="#581020"/>
+       <stop offset="82%" stop-color="#1e060b"/>
+       <stop offset="100%" stop-color="#090204"/>
+     </linearGradient>
+     <radialGradient id="goldCore" cx="50%" cy="52%" r="48%">
+       <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/>
+       <stop offset="40%" stop-color="#eab308" stop-opacity="0.34"/>
+       <stop offset="100%" stop-color="#1d070c" stop-opacity="0"/>
+     </radialGradient>
+     <filter id="mist"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <rect width="600" height="900" fill="url(#stage)"/>
+     <rect width="600" height="900" fill="url(#goldCore)"/>
+     <!-- Palace of glass silhouette inside stage -->
+     <g transform="translate(300 585)" opacity="0.8">
+       <path d="M-110,120 L-110,-20 L-70,-50 L-70,-120 L0,-215 L70,-120 L70,-50 L110,-20 L110,120 Z" fill="#1b070c" stroke="#fde047" stroke-width="2" stroke-opacity="0.65"/>
+       <ellipse cx="0" cy="-70" rx="22" ry="42" fill="#fef08a" opacity="0.65"/>
+       <ellipse cx="-52" cy="18" rx="14" ry="30" fill="#fbbf24" opacity="0.5"/>
+       <ellipse cx="52" cy="18" rx="14" ry="30" fill="#fbbf24" opacity="0.5"/>
+     </g>
+     <!-- Stage mist -->
+     <ellipse cx="300" cy="710" rx="310" ry="60" fill="#fef08a" opacity="0.28" filter="url(#mist)"/>
+     <!-- Golden proscenium arch -->
+     <path d="M0,0 L600,0 L600,900 L505,900 L505,280 A205,210 0 0,0 95,280 L95,900 L0,900 Z" fill="#3b0714"/>
+     <path d="M95,900 L95,280 A205,210 0 0,1 505,280 L505,900" fill="none" stroke="#eab308" stroke-width="10"/>
+     <path d="M112,900 L112,285 A188,192 0 0,1 488,285 L488,900" fill="none" stroke="#fef08a" stroke-width="2" opacity="0.7"/>
+     <!-- Crimson curtain drapes -->
+     <path d="M0,0 L165,0 Q132,320 95,520 Q72,720 0,880 Z" fill="#7f1d1d" opacity="0.88"/>
+     <path d="M600,0 L435,0 Q468,320 505,520 Q528,720 600,880 Z" fill="#7f1d1d" opacity="0.88"/>
+     <rect x="0" y="750" width="600" height="150" fill="#090204"/>
+  <rect width="600" height="900" filter="url(#grain)" opacity="0.65" pointer-events="none"/>
+</svg>

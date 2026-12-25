@@ -1,0 +1,74 @@
+# Managed Cloud Profile: Supabase PostgreSQL (required) + optional Upstash Redis / Aiven/Confluent Kafka
+# Set REDIS_ENABLED=true and/or KAFKA_ENABLED=true only when you provision Redis/Kafka.
+# On a single-instance deployment with REDIS_ENABLED=false and KAFKA_ENABLED=false,
+# PostgreSQL pessimistic row locks (FOR UPDATE) and the ACID outbox table remain authoritative.
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:12}
+      minimum-idle: 2
+      connection-timeout: 5000
+      idle-timeout: 300000
+      data-source-properties:
+        prepareThreshold: 0 # Safe for Supabase PgBouncer poolers
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      username: ${REDIS_USERNAME:default}
+      password: ${REDIS_PASSWORD:}
+      ssl:
+        enabled: ${REDIS_SSL:true}
+      timeout: 3000ms
+      repositories:
+        enabled: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    listener:
+      auto-startup: ${KAFKA_ENABLED:false}
+    properties:
+      security.protocol: ${KAFKA_SECURITY_PROTOCOL:SASL_SSL}
+      sasl.mechanism: ${KAFKA_SASL_MECHANISM:PLAIN}
+      sasl.jaas.config: ${KAFKA_SASL_JAAS_CONFIG:}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 3
+    consumer:
+      group-id: bookmyseat-saga-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  cache:
+    type: none
+
+management:
+  health:
+    redis:
+      enabled: ${REDIS_ENABLED:false}
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  structured:
+    format:
+      console: ecs
+
+app:
+  infra:
+    redis-enabled: ${REDIS_ENABLED:false}
+    kafka-enabled: ${KAFKA_ENABLED:false}

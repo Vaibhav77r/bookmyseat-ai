@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.065"/></feComponentTransfer>
+    </filter>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+       <stop offset="0%" stop-color="#0a0e1f"/>
+       <stop offset="48%" stop-color="#1e2942"/>
+       <stop offset="76%" stop-color="#0d1324"/>
+       <stop offset="100%" stop-color="#03050a"/>
+     </linearGradient>
+     <radialGradient id="moonGlow" cx="50%" cy="28%" r="42%">
+       <stop offset="0%" stop-color="#e0e7ff" stop-opacity="0.82"/>
+       <stop offset="35%" stop-color="#818cf8" stop-opacity="0.28"/>
+       <stop offset="100%" stop-color="#0a0e1f" stop-opacity="0"/>
+     </radialGradient>
+     <filter id="fog"><feGaussianBlur stdDeviation="24"/></filter>
+     <filter id="winGlow"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <rect width="600" height="900" fill="url(#night)"/>
+     <rect width="600" height="900" fill="url(#moonGlow)"/>
+     <circle cx="300" cy="250" r="88" fill="#e2e8f0" opacity="0.92"/>
+     <circle cx="322" cy="238" r="78" fill="#c7d2fe" opacity="0.22"/>
+     <polygon points="-4.503051852341741,256.1935127573088 -34.45321598649025,760 25.447112281806767,760" fill="#0b1020"/><polygon points="26.714702155441046,316.3464431022294 -7.831258066929877,760 61.26066237781197,760" fill="#080c17"/><polygon points="52.75761758862063,289.17524431832135 30.241161549463868,760 75.2740736277774,760" fill="#0b1020"/><polygon points="85.07384516391903,428.6036408110522 55.843565934337676,760 114.30412439350039,760" fill="#080c17"/><polygon points="105.72076632501557,361.91852746065706 79.20766711607575,760 132.2338655339554,760" fill="#0b1020"/><polygon points="141.44109871797264,327.7727246680297 111.29427967499942,760 171.58791776094586,760" fill="#080c17"/><polygon points="158.1685666195117,260.1405851729214 123.13662513904274,760 193.20050809998065,760" fill="#0b1020"/><polygon points="198.94377863686532,413.39280205545947 173.02381486911327,760 224.86374240461737,760" fill="#080c17"/><polygon points="220.1753541068174,291.0059723490849 196.1653615012765,760 244.1853467123583,760" fill="#0b1020"/><polygon points="249.14852559566498,316.91886198939756 217.64955082442611,760 280.64750036690384,760" fill="#080c17"/><polygon points="280.29024879587814,304.7713397350162 248.40723338909447,760 312.1732642026618,760" fill="#0b1020"/><polygon points="303.03160007763654,338.6373062781058 273.54516777489334,760 332.51803238037974,760" fill="#080c17"/><polygon points="335.3161811013706,395.2093421621248 296.23230708763003,760 374.4000551151112,760" fill="#0b1020"/><polygon points="364.6104016918689,417.2833544597961 333.6967946467921,760 395.5240087369457,760" fill="#080c17"/><polygon points="391.34572329511866,309.40861489623785 368.07165638171136,760 414.61979020852596,760" fill="#0b1020"/><polygon points="421.26087105926126,349.4269729102962 396.0473770396784,760 446.47436507884413,760" fill="#080c17"/><polygon points="446.8527986430563,330.50572630483657 409.81022296845913,760 483.8953743176535,760" fill="#0b1020"/><polygon points="473.40754184499383,391.5826503862627 447.25553495343775,760 499.5595487365499,760" fill="#080c17"/><polygon points="498.2936373683624,299.31712442077696 470.0323990378529,760 526.5548756988719,760" fill="#0b1020"/><polygon points="529.7632448906079,352.4026391445659 505.47877354267985,760 554.0477162385359,760" fill="#080c17"/><polygon points="557.7152704563923,332.07932935561985 518.2399609275162,760 597.1905799852684,760" fill="#0b1020"/><polygon points="580.9888257738203,322.1082026534714 555.2557539297268,760 606.7218976179138,760" fill="#080c17"/><polygon points="618.1803991920315,355.94898289069533 583.4237015079707,760 652.9370968760923,760" fill="#0b1020"/><polygon points="635.9147214991972,373.3739577862434 596.5584248574451,760 675.2710181409493,760" fill="#080c17"/>
+     <!-- Ground mist layers -->
+     <ellipse cx="180" cy="690" rx="280" ry="52" fill="#818cf8" opacity="0.24" filter="url(#fog)"/>
+     <ellipse cx="420" cy="720" rx="260" ry="48" fill="#cbd5e1" opacity="0.16" filter="url(#fog)"/>
+     <!-- Foreground hill -->
+     <path d="M0,745 Q290,695 600,750 L600,900 L0,900 Z" fill="#05070e"/>
+     <!-- Lone cabin silhouette -->
+     <g transform="translate(225 605)">
+       <polygon points="75,0 -10,58 160,58" fill="#04060b"/>
+       <rect x="8" y="56" width="134" height="86" fill="#05070e"/>
+       <rect x="112" y="14" width="16" height="32" fill="#04060b"/>
+       <!-- Eerie amber glowing window -->
+       <rect x="44" y="80" width="38" height="34" rx="2" fill="#f59e0b" opacity="0.6" filter="url(#winGlow)"/>
+       <rect x="52" y="86" width="22" height="22" fill="#fef3c7"/>
+       <line x1="63" y1="86" x2="63" y2="108" stroke="#05070e" stroke-width="2"/>
+       <line x1="52" y1="97" x2="74" y2="97" stroke="#05070e" stroke-width="2"/>
+     </g>
+  <rect width="600" height="900" filter="url(#grain)" opacity="0.65" pointer-events="none"/>
+</svg>

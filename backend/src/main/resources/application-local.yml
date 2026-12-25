@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:bookmyseat;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration
+      - org.springframework.boot.data.redis.autoconfigure.DataRedisRepositoriesAutoConfiguration
+      - org.springframework.boot.kafka.autoconfigure.KafkaAutoConfiguration
+  cache:
+    type: none
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+app:
+  origins: ${APP_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}
+  infra:
+    redis-enabled: false
+    kafka-enabled: false
+  razorpay:
+    payments-live: false

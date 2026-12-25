@@ -1,0 +1,34 @@
+# Secrets & local runtime state
+.env
+.env.local
+.env.*.local
+*.secrets.json
+*.pem
+*.key
+
+# Databases & WAL sidecars
+*.db
+*.db-wal
+*.db-shm
+server/data/
+
+# Dependencies & caches
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Build artifacts
+backend/target/
+frontend/.next/
+client/dist/
+out/
+
+# Logs & temporary QA artifacts
+*.log
+*.zip
+*.sha256
+.tmp/
+playwright-report/
+test-results/
