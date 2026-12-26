@@ -116,6 +116,31 @@ public class TmdbSyncService {
         List<Venue> venues = venueRepo.findAll().stream()
                 .filter(v -> "cinema".equalsIgnoreCase(v.getVenueType()))
                 .toList();
+        if (venues.isEmpty()) {
+            Venue mumbai = new Venue();
+            mumbai.setId("ven_tmdb_mum");
+            mumbai.setName("PVR ICON: Phoenix Palladium");
+            mumbai.setCity("Mumbai");
+            mumbai.setArea("Lower Parel");
+            mumbai.setAddress("High Street Phoenix, Mumbai");
+            mumbai.setVenueType("cinema");
+            mumbai.setTotalRows(6);
+            mumbai.setTotalCols(8);
+            mumbai.setAisleAfterCols("[4]");
+            mumbai.setStageLabel("DOLBY ATMOS SCREEN");
+            Venue pune = new Venue();
+            pune.setId("ven_tmdb_pune");
+            pune.setName("Cinepolis: WestEnd Mall");
+            pune.setCity("Pune");
+            pune.setArea("Aundh");
+            pune.setAddress("WestEnd Mall, Aundh, Pune");
+            pune.setVenueType("cinema");
+            pune.setTotalRows(6);
+            pune.setTotalCols(8);
+            pune.setAisleAfterCols("[4]");
+            pune.setStageLabel("IMAX LASER SCREEN");
+            venues = venueRepo.saveAll(List.of(mumbai, pune));
+        }
 
         for (int i = 0; i < Math.min(maxCount, results.size()); i++) {
             if (!(results.get(i) instanceof Map<?, ?> summary)) continue;
@@ -204,7 +229,7 @@ public class TmdbSyncService {
         if (summary.get("backdrop_path") != null && !"null".equals(String.valueOf(summary.get("backdrop_path")))) {
             ev.setBackdropUrl(IMG_W1280 + summary.get("backdrop_path"));
         }
-        ev.setAccentColor("#8b5cf6");
+        ev.setAccentColor("#ff5665");
         String overview = String.valueOf(summary.get("overview"));
         ev.setDescription(overview == null || overview.isBlank() ? "Live release synced from TMDB." : overview);
 
@@ -268,6 +293,7 @@ public class TmdbSyncService {
                 st.setStatus("ON_SALE");
                 showtimeRepo.save(st);
 
+                List<Seat> batchSeats = new ArrayList<>(v.getTotalRows() * v.getTotalCols());
                 for (int r = 0; r < v.getTotalRows(); r++) {
                     String rowLbl = String.valueOf((char) ('A' + r));
                     String zone = r < 2 ? "Classic" : r >= v.getTotalRows() - 2 ? "VIP Recliner" : "Prime";
@@ -288,9 +314,10 @@ public class TmdbSyncService {
                         s.setAisle(c == 1 || c == v.getTotalCols());
                         s.setAccessible(r == 0 && (c == 1 || c == v.getTotalCols()));
                         s.setStatus("AVAILABLE");
-                        seatRepo.save(s);
+                        batchSeats.add(s);
                     }
                 }
+                seatRepo.saveAll(batchSeats);
                 createdSt++;
             }
         }
