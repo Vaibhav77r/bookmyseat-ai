@@ -1,7 +1,7 @@
 
-# BookMySeat AI — Distributed Entertainment Ticketing Platform
+#SeatIQ — Distributed Entertainment Ticketing Platform
 
-BookMySeat AI is a production-hardened ticketing platform for movies, concerts, sports, comedy, and theatre.
+SeatIQ is a production-hardened ticketing platform for movies, concerts, sports, comedy, and theatre.
 
 ## Architecture (Dual-Stack Preserved)
 
